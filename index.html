@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boost — Tes chiffres montent, sans te prendre la tête</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <span class="wordmark">Boost<span class="wordmark-dot">.</span></span>
+  <a href="#commander" class="head-cta">Voir les tarifs</a>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Ton compte a<br>besoin d'un<br><span class="hl">coup de pouce.</span></h1>
+      <p class="hero-sub">Tape ton lien, choisis ta dose de followers, vues ou likes, tu payes par Mobile Money — le reste, c'est notre travail.</p>
+      <a href="#commander" class="btn-primary">Voir les tarifs</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="ps-avatar"></div>
+          <div class="ps-name">tonprofil</div>
+          <div class="ps-count" id="counterDemo">1 204</div>
+          <div class="ps-label">abonnés</div>
+          <div class="ps-bar"><div class="ps-bar-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT CA MARCHE -->
+  <section class="how">
+    <ol class="how-list">
+      <li><span class="how-n">1</span><div><b>Colle ton lien</b><p>Le lien de ton profil ou de ta publication.</p></div></li>
+      <li><span class="how-n">2</span><div><b>Choisis la quantité</b><p>Le prix total s'affiche tout de suite, en FCFA.</p></div></li>
+      <li><span class="how-n">3</span><div><b>Paye par Mobile Money</b><p>MTN ou Orange. La commande part automatiquement une fois payée.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- TARIFS (tableau prix marché) -->
+  <section class="price-board" id="tarifs">
+    <h2>Nos tarifs</h2>
+    <div class="board-frame">
+      <div class="board-row board-head">
+        <span>Catégorie</span>
+        <select id="category"></select>
+      </div>
+      <div class="board-list" id="priceList"><!-- rempli en JS --></div>
+    </div>
+  </section>
+
+  <!-- COMMANDE (ticket / reçu) -->
+  <section class="order" id="commander">
+    <h2>Passer commande</h2>
+    <div class="receipt">
+      <div class="receipt-row">
+        <label for="service">Service</label>
+        <select id="service"></select>
+      </div>
+      <div class="receipt-row">
+        <label for="link">Lien de ton profil ou de ta publication</label>
+        <input id="link" type="text" placeholder="https://tiktok.com/@toncompte">
+      </div>
+      <div class="receipt-row">
+        <label for="quantity">Quantité</label>
+        <input id="quantity" type="number" placeholder="1000">
+      </div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-row">
+        <label for="custName">Ton nom</label>
+        <input id="custName" type="text" placeholder="Ex: Jean Dupont">
+      </div>
+      <div class="receipt-row">
+        <label for="custPhone">Numéro Mobile Money</label>
+        <input id="custPhone" type="tel" placeholder="Ex: 6XXXXXXXX">
+      </div>
+      <div class="receipt-total" id="totalPrice">Total : —</div>
+      <button id="orderBtn" class="btn-primary btn-block">Envoyer la commande</button>
+      <p id="orderMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- SUIVI -->
+  <section class="tracking">
+    <h2>Suivre une commande</h2>
+    <div class="tracking-row">
+      <input id="orderId" type="text" placeholder="Numéro de commande">
+      <button id="statusBtn" class="btn-ghost">Vérifier</button>
+    </div>
+    <p id="statusMsg" class="msg"></p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>Boost — paiement Mobile Money, livraison rapide.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
